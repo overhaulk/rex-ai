@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "source_sha256": "0c2e03a595fcda0a84bc98ee9c37be4e5462b3e3d4bb994cad5d3aa561563848",
+  "artifact_sha256": "9f954a74ed32159d565ac19e2be4a5b659b9870a888fe4fae7efa8443f612588",
+  "compiler": "gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0",
+  "provider": "Ghidra",
+  "provider_version": "12.2",
+  "binary": {
+    "architecture": "x86",
+    "bits": 32,
+    "image_base": 4194304
+  },
+  "tasks": [
+    {
+      "id": "shipping_inline",
+      "family": "shipping",
+      "split": "train",
+      "initial": {
+        "symbol": "bench_shipping_inline_fee",
+        "address": "0040146a",
+        "decompiled_c": "/* bench_shipping_inline_fee */\n\nundefined4 __cdecl bench_shipping_inline_fee(int param_1)\n\n{\n  undefined4 uVar1;\n\n  if (param_1 < 0xdac) {\n    uVar1 = 499;\n  }\n  else {\n    uVar1 = 0;\n  }\n  return uVar1;\n}"
+      },
+      "helper": {
+        "symbol": "bench_shipping_inline_threshold",
+        "address": "00401460",
+        "decompiled_c": "/* bench_shipping_inline_threshold */\n\nundefined4 __cdecl bench_shipping_inline_threshold(void)\n\n{\n  return 0x4d;\n}"
+      },
+      "cases": [
+        {
+          "total": 0,
+          "fee": 499
+        },
+        {
+          "total": 3499,
+          "fee": 499
+        },
+        {
+          "total": 3500,
+          "fee": 0
+        },
+        {
+          "total": 3501,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "shipping_helper",
+      "family": "shipping",
+      "split": "train",
+      "initial": {
+        "symbol": "bench_shipping_helper_fee",
+        "address": "0040148e",
+        "decompiled_c": "/* bench_shipping_helper_fee */\n\nundefined4 __cdecl bench_shipping_helper_fee(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = bench_shipping_helper_threshold();\n  if (param_1 < iVar1) {\n    uVar2 = 599;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "helper": {
+        "symbol": "bench_shipping_helper_threshold",
+        "address": "00401484",
+        "decompiled_c": "/* bench_shipping_helper_threshold */\n\nundefined4 __cdecl bench_shipping_helper_threshold(void)\n\n{\n  return 5000;\n}"
+      },
+      "cases": [
+        {
+          "total": 0,
+          "fee": 599
+        },
+        {
+          "total": 4999,
+          "fee": 599
+        },
+        {
+          "total": 5000,
+          "fee": 0
+        },
+        {
+          "total": 5001,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "shipping_limited",
+      "family": "shipping",
+      "split": "train",
+      "initial": {
+        "symbol": "bench_shipping_limited_fee",
+        "address": "004014b3",
+        "decompiled_c": "/* bench_shipping_limited_fee */\n\nundefined4 __cdecl bench_shipping_limited_fee(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = bench_shipping_limited_threshold();\n  if (param_1 < iVar1) {\n    uVar2 = 799;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "helper": null,
+      "cases": [
+        {
+          "total": 0,
+          "fee": 799
+        },
+        {
+          "total": 7499,
+          "fee": 799
+        },
+        {
+          "total": 7500,
+          "fee": 0
+        },
+        {
+          "total": 7501,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "booking_inline",
+      "family": "booking",
+      "split": "train",
+      "initial": {
+        "symbol": "bench_booking_inline_fee",
+        "address": "004014d8",
+        "decompiled_c": "/* bench_booking_inline_fee */\n\nundefined4 __cdecl bench_booking_inline_fee(int param_1)\n\n{\n  undefined4 uVar1;\n\n  if (param_1 < 0x4b0) {\n    uVar1 = 0xe1;\n  }\n  else {\n    uVar1 = 0;\n  }\n  return uVar1;\n}"
+      },
+      "helper": {
+        "symbol": "bench_booking_inline_threshold",
+        "address": "004014ce",
+        "decompiled_c": "/* bench_booking_inline_threshold */\n\nundefined4 __cdecl bench_booking_inline_threshold(void)\n\n{\n  return 0x4d;\n}"
+      },
+      "cases": [
+        {
+          "total": 0,
+          "fee": 225
+        },
+        {
+          "total": 1199,
+          "fee": 225
+        },
+        {
+          "total": 1200,
+          "fee": 0
+        },
+        {
+          "total": 1201,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "booking_helper",
+      "family": "booking",
+      "split": "train",
+      "initial": {
+        "symbol": "bench_booking_helper_fee",
+        "address": "004014fc",
+        "decompiled_c": "/* bench_booking_helper_fee */\n\nundefined4 __cdecl bench_booking_helper_fee(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = bench_booking_helper_threshold();\n  if (param_1 < iVar1) {\n    uVar2 = 0x1c2;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "helper": {
+        "symbol": "bench_booking_helper_threshold",
+        "address": "004014f2",
+        "decompiled_c": "/* bench_booking_helper_threshold */\n\nundefined4 __cdecl bench_booking_helper_threshold(void)\n\n{\n  return 0x960;\n}"
+      },
+      "cases": [
+        {
+          "total": 0,
+          "fee": 450
+        },
+        {
+          "total": 2399,
+          "fee": 450
+        },
+        {
+          "total": 2400,
+          "fee": 0
+        },
+        {
+          "total": 2401,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "booking_limited",
+      "family": "booking",
+      "split": "train",
+      "initial": {
+        "symbol": "bench_booking_limited_fee",
+        "address": "00401521",
+        "decompiled_c": "/* bench_booking_limited_fee */\n\nundefined4 __cdecl bench_booking_limited_fee(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = bench_booking_limited_threshold();\n  if (param_1 < iVar1) {\n    uVar2 = 0x2a3;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "helper": null,
+      "cases": [
+        {
+          "total": 0,
+          "fee": 675
+        },
+        {
+          "total": 3599,
+          "fee": 675
+        },
+        {
+          "total": 3600,
+          "fee": 0
+        },
+        {
+          "total": 3601,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "membership_inline",
+      "family": "membership",
+      "split": "holdout",
+      "initial": {
+        "symbol": "bench_membership_inline_fee",
+        "address": "00401546",
+        "decompiled_c": "/* bench_membership_inline_fee */\n\nundefined4 __cdecl bench_membership_inline_fee(int param_1)\n\n{\n  undefined4 uVar1;\n\n  if (param_1 < 0x2008) {\n    uVar1 = 1099;\n  }\n  else {\n    uVar1 = 0;\n  }\n  return uVar1;\n}"
+      },
+      "helper": {
+        "symbol": "bench_membership_inline_threshold",
+        "address": "0040153c",
+        "decompiled_c": "/* bench_membership_inline_threshold */\n\nundefined4 __cdecl bench_membership_inline_threshold(void)\n\n{\n  return 0x4d;\n}"
+      },
+      "cases": [
+        {
+          "total": 0,
+          "fee": 1099
+        },
+        {
+          "total": 8199,
+          "fee": 1099
+        },
+        {
+          "total": 8200,
+          "fee": 0
+        },
+        {
+          "total": 8201,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "membership_helper",
+      "family": "membership",
+      "split": "holdout",
+      "initial": {
+        "symbol": "bench_membership_helper_fee",
+        "address": "0040156a",
+        "decompiled_c": "/* bench_membership_helper_fee */\n\nundefined4 __cdecl bench_membership_helper_fee(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = bench_membership_helper_threshold();\n  if (param_1 < iVar1) {\n    uVar2 = 0x577;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "helper": {
+        "symbol": "bench_membership_helper_threshold",
+        "address": "00401560",
+        "decompiled_c": "/* bench_membership_helper_threshold */\n\nundefined4 __cdecl bench_membership_helper_threshold(void)\n\n{\n  return 0x2580;\n}"
+      },
+      "cases": [
+        {
+          "total": 0,
+          "fee": 1399
+        },
+        {
+          "total": 9599,
+          "fee": 1399
+        },
+        {
+          "total": 9600,
+          "fee": 0
+        },
+        {
+          "total": 9601,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "membership_limited",
+      "family": "membership",
+      "split": "holdout",
+      "initial": {
+        "symbol": "bench_membership_limited_fee",
+        "address": "0040158f",
+        "decompiled_c": "/* bench_membership_limited_fee */\n\nundefined4 __cdecl bench_membership_limited_fee(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = bench_membership_limited_threshold();\n  if (param_1 < iVar1) {\n    uVar2 = 0x63f;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "helper": null,
+      "cases": [
+        {
+          "total": 0,
+          "fee": 1599
+        },
+        {
+          "total": 11199,
+          "fee": 1599
+        },
+        {
+          "total": 11200,
+          "fee": 0
+        },
+        {
+          "total": 11201,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "printing_inline",
+      "family": "printing",
+      "split": "holdout",
+      "initial": {
+        "symbol": "bench_printing_inline_fee",
+        "address": "004015b4",
+        "decompiled_c": "/* bench_printing_inline_fee */\n\nundefined4 __cdecl bench_printing_inline_fee(int param_1)\n\n{\n  undefined4 uVar1;\n\n  if (param_1 < 0x640) {\n    uVar1 = 199;\n  }\n  else {\n    uVar1 = 0;\n  }\n  return uVar1;\n}"
+      },
+      "helper": {
+        "symbol": "bench_printing_inline_threshold",
+        "address": "004015aa",
+        "decompiled_c": "/* bench_printing_inline_threshold */\n\nundefined4 __cdecl bench_printing_inline_threshold(void)\n\n{\n  return 0x4d;\n}"
+      },
+      "cases": [
+        {
+          "total": 0,
+          "fee": 199
+        },
+        {
+          "total": 1599,
+          "fee": 199
+        },
+        {
+          "total": 1600,
+          "fee": 0
+        },
+        {
+          "total": 1601,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "printing_helper",
+      "family": "printing",
+      "split": "holdout",
+      "initial": {
+        "symbol": "bench_printing_helper_fee",
+        "address": "004015d8",
+        "decompiled_c": "/* bench_printing_helper_fee */\n\nundefined4 __cdecl bench_printing_helper_fee(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = bench_printing_helper_threshold();\n  if (param_1 < iVar1) {\n    uVar2 = 0x145;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "helper": {
+        "symbol": "bench_printing_helper_threshold",
+        "address": "004015ce",
+        "decompiled_c": "/* bench_printing_helper_threshold */\n\nundefined4 __cdecl bench_printing_helper_threshold(void)\n\n{\n  return 0xaf0;\n}"
+      },
+      "cases": [
+        {
+          "total": 0,
+          "fee": 325
+        },
+        {
+          "total": 2799,
+          "fee": 325
+        },
+        {
+          "total": 2800,
+          "fee": 0
+        },
+        {
+          "total": 2801,
+          "fee": 0
+        }
+      ]
+    },
+    {
+      "id": "printing_limited",
+      "family": "printing",
+      "split": "holdout",
+      "initial": {
+        "symbol": "bench_printing_limited_fee",
+        "address": "004015fd",
+        "decompiled_c": "/* bench_printing_limited_fee */\n\nundefined4 __cdecl bench_printing_limited_fee(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = bench_printing_limited_threshold();\n  if (param_1 < iVar1) {\n    uVar2 = 0x20d;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "helper": null,
+      "cases": [
+        {
+          "total": 0,
+          "fee": 525
+        },
+        {
+          "total": 3999,
+          "fee": 525
+        },
+        {
+          "total": 4000,
+          "fee": 0
+        },
+        {
+          "total": 4001,
+          "fee": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "fixture": "shipping",
+  "artifact_format": "PE",
+  "artifact_sha256": "b61ed5f7215c5e1419c18e78202705b54ff8a43b168032af0a4f1415eb72126b",
+  "provider": "Ghidra",
+  "provider_version": "12.2",
+  "model": "rex-qwen25",
+  "status": "verified",
+  "issue": null,
+  "claim": {
+    "minimum_free_cents": 5000,
+    "fee_below_minimum_cents": 599,
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ]
+  },
+  "audit": [
+    {
+      "operation": "inspect_fee",
+      "decision": "allowed"
+    },
+    {
+      "operation": "inspect_threshold",
+      "decision": "allowed"
+    }
+  ],
+  "fixture_checks": [
+    {
+      "order_cents": 0,
+      "expected_fee_cents": 599,
+      "actual_fee_cents": 599,
+      "passed": true
+    },
+    {
+      "order_cents": 4999,
+      "expected_fee_cents": 599,
+      "actual_fee_cents": 599,
+      "passed": true
+    },
+    {
+      "order_cents": 5000,
+      "expected_fee_cents": 0,
+      "actual_fee_cents": 0,
+      "passed": true
+    },
+    {
+      "order_cents": 5001,
+      "expected_fee_cents": 0,
+      "actual_fee_cents": 0,
+      "passed": true
+    }
+  ],
+  "investigation_id": "3b125eeeda700d985103be16beefa24a862d24baaec80e35ad9ed6b8453fc05d",
+  "workflow": {
+    "mode": "supervised",
+    "model_calls": 2,
+    "evidence_items_sent": 3,
+    "agent_seconds": 0.953816,
+    "checkpoint_stage": "reviewed"
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "artifact_sha256": "b61ed5f7215c5e1419c18e78202705b54ff8a43b168032af0a4f1415eb72126b",
+      "provider": "Ghidra",
+      "provider_version": "12.2",
+      "operation": "inspect_fee",
+      "observation": {
+        "symbol": "shipping_fee_cents",
+        "address": "0040146a",
+        "decompiled_c": "/* shipping_fee_cents */\n\nundefined4 __cdecl shipping_fee_cents(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = free_shipping_min_cents();\n  if (param_1 < iVar1) {\n    uVar2 = 599;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      },
+      "investigation_id": "3b125eeeda700d985103be16beefa24a862d24baaec80e35ad9ed6b8453fc05d"
+    },
+    {
+      "evidence_id": "E2",
+      "artifact_sha256": "b61ed5f7215c5e1419c18e78202705b54ff8a43b168032af0a4f1415eb72126b",
+      "provider": "Ghidra",
+      "provider_version": "12.2",
+      "operation": "inspect_threshold",
+      "observation": {
+        "symbol": "free_shipping_min_cents",
+        "address": "00401460",
+        "decompiled_c": "/* free_shipping_min_cents */\n\nundefined4 __cdecl free_shipping_min_cents(void)\n\n{\n  return 5000;\n}"
+      },
+      "investigation_id": "3b125eeeda700d985103be16beefa24a862d24baaec80e35ad9ed6b8453fc05d"
+    },
+    {
+      "evidence_id": "M1",
+      "artifact_sha256": "b61ed5f7215c5e1419c18e78202705b54ff8a43b168032af0a4f1415eb72126b",
+      "provider": "Ghidra",
+      "provider_version": "12.2",
+      "observation": {
+        "architecture": "x86",
+        "bits": 32,
+        "image_base": 4194304
+      },
+      "operation": "inspect_pe_metadata"
+    },
+    {
+      "evidence_id": "M2",
+      "artifact_sha256": "b61ed5f7215c5e1419c18e78202705b54ff8a43b168032af0a4f1415eb72126b",
+      "provider": "LIEF",
+      "provider_version": "1.0.0-d05b3499b",
+      "observation": {
+        "architecture": "x86",
+        "bits": 32,
+        "image_base": 4194304
+      },
+      "operation": "inspect_pe_metadata"
+    }
+  ],
+  "metadata_verification": {
+    "status": "corroborated",
+    "checks": [
+      {
+        "field": "architecture",
+        "values": {
+          "M1": "x86",
+          "M2": "x86"
+        },
+        "matches": true
+      },
+      {
+        "field": "bits",
+        "values": {
+          "M1": 32,
+          "M2": 32
+        },
+        "matches": true
+      },
+      {
+        "field": "image_base",
+        "values": {
+          "M1": 4194304,
+          "M2": 4194304
+        },
+        "matches": true
+      }
+    ],
+    "errors": []
+  }
+}

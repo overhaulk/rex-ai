@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "fixture": "shipping",
+  "artifact_sha256": "45e634fad34b5eaf131d3a56d7fe07b0336714fa2006c8a6a1612a588a4e28db",
+  "provider": "Ghidra",
+  "provider_version": "12.2",
+  "model": "rex-qwen25",
+  "status": "verified",
+  "issue": null,
+  "claim": {
+    "minimum_free_cents": 5000,
+    "fee_below_minimum_cents": 599,
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "artifact_sha256": "45e634fad34b5eaf131d3a56d7fe07b0336714fa2006c8a6a1612a588a4e28db",
+      "provider": "Ghidra",
+      "provider_version": "12.2",
+      "operation": "inspect_fee",
+      "observation": {
+        "symbol": "shipping_fee_cents",
+        "address": "0040146a",
+        "decompiled_c": "/* shipping_fee_cents */\n\nundefined4 __cdecl shipping_fee_cents(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = free_shipping_min_cents();\n  if (param_1 < iVar1) {\n    uVar2 = 599;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      }
+    },
+    {
+      "evidence_id": "E2",
+      "artifact_sha256": "45e634fad34b5eaf131d3a56d7fe07b0336714fa2006c8a6a1612a588a4e28db",
+      "provider": "Ghidra",
+      "provider_version": "12.2",
+      "operation": "inspect_threshold",
+      "observation": {
+        "symbol": "free_shipping_min_cents",
+        "address": "00401460",
+        "decompiled_c": "/* free_shipping_min_cents */\n\nundefined4 __cdecl free_shipping_min_cents(void)\n\n{\n  return 5000;\n}"
+      }
+    }
+  ],
+  "audit": [
+    {
+      "operation": "inspect_fee",
+      "decision": "allowed"
+    },
+    {
+      "operation": "inspect_threshold",
+      "decision": "allowed"
+    }
+  ],
+  "fixture_checks": [
+    {
+      "order_cents": 0,
+      "expected_fee_cents": 599,
+      "actual_fee_cents": 599,
+      "passed": true
+    },
+    {
+      "order_cents": 4999,
+      "expected_fee_cents": 599,
+      "actual_fee_cents": 599,
+      "passed": true
+    },
+    {
+      "order_cents": 5000,
+      "expected_fee_cents": 0,
+      "actual_fee_cents": 0,
+      "passed": true
+    },
+    {
+      "order_cents": 5001,
+      "expected_fee_cents": 0,
+      "actual_fee_cents": 0,
+      "passed": true
+    }
+  ]
+}

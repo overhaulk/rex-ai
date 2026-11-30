@@ -1,0 +1,40 @@
+{
+  "fixture": "shipping",
+  "artifact_sha256": "b61ed5f7215c5e1419c18e78202705b54ff8a43b168032af0a4f1415eb72126b",
+  "model": "rex-qwen25",
+  "claims_agree": true,
+  "results": [
+    {
+      "mode": "baseline",
+      "status": "verified",
+      "model_calls": 2,
+      "evidence_items_sent": 3,
+      "agent_seconds": 0.878943,
+      "claim": {
+        "minimum_free_cents": 5000,
+        "fee_below_minimum_cents": 599,
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      "checkpoint_stage": null
+    },
+    {
+      "mode": "supervised",
+      "status": "verified",
+      "model_calls": 2,
+      "evidence_items_sent": 3,
+      "agent_seconds": 0.953816,
+      "claim": {
+        "minimum_free_cents": 5000,
+        "fee_below_minimum_cents": 599,
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      "checkpoint_stage": "reviewed"
+    }
+  ]
+}

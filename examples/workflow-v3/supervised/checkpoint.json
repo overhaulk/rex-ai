@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "investigation_id": "3b125eeeda700d985103be16beefa24a862d24baaec80e35ad9ed6b8453fc05d",
+  "artifact_sha256": "b61ed5f7215c5e1419c18e78202705b54ff8a43b168032af0a4f1415eb72126b",
+  "model": "rex-qwen25",
+  "provider_version": "12.2",
+  "observations_sha256": "c17762173bbe59e636dd8e866ede1cfddf616d36f33196c69bbdc4b034667f42",
+  "stage": "reviewed",
+  "data": {
+    "decision": {
+      "action": "inspect_threshold"
+    },
+    "candidate": {
+      "minimum_free_cents": 5000,
+      "fee_below_minimum_cents": 599,
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ]
+    },
+    "issue": null
+  }
+}

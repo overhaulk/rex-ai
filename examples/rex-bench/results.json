@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "dataset_sha256": "9effa2289fbc51d9d8437957e2f98ee7bc377179a0d357395ea3c1fb56e31b8a",
+  "artifact_sha256": "9f954a74ed32159d565ac19e2be4a5b659b9870a888fe4fae7efa8443f612588",
+  "provider_version": "12.2",
+  "train_families": [
+    "booking",
+    "shipping"
+  ],
+  "holdout_families": [
+    "membership",
+    "printing"
+  ],
+  "train_tasks": 6,
+  "holdout_tasks": 6,
+  "learned_rewards": [
+    {
+      "features": [
+        false,
+        true
+      ],
+      "rewards": {
+        "stop": 1.0,
+        "inspect_helper": 0.9
+      }
+    },
+    {
+      "features": [
+        true,
+        true
+      ],
+      "rewards": {
+        "stop": -0.5,
+        "inspect_helper": 0.9
+      }
+    },
+    {
+      "features": [
+        true,
+        false
+      ],
+      "rewards": {
+        "stop": 0.25
+      }
+    }
+  ],
+  "results": [
+    {
+      "policy": "always_stop",
+      "verified": 2,
+      "answerable": 4,
+      "correct_abstentions": 2,
+      "tool_calls": 0,
+      "mean_reward": 0.25,
+      "episodes": [
+        {
+          "task": "membership_inline",
+          "action": "stop",
+          "status": "verified",
+          "tool_calls": 0,
+          "reward": 1.0,
+          "answerable": true
+        },
+        {
+          "task": "membership_helper",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": -0.5,
+          "answerable": true
+        },
+        {
+          "task": "membership_limited",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": 0.25,
+          "answerable": false
+        },
+        {
+          "task": "printing_inline",
+          "action": "stop",
+          "status": "verified",
+          "tool_calls": 0,
+          "reward": 1.0,
+          "answerable": true
+        },
+        {
+          "task": "printing_helper",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": -0.5,
+          "answerable": true
+        },
+        {
+          "task": "printing_limited",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": 0.25,
+          "answerable": false
+        }
+      ]
+    },
+    {
+      "policy": "random",
+      "verified": 2,
+      "answerable": 4,
+      "correct_abstentions": 2,
+      "tool_calls": 0,
+      "mean_reward": 0.25,
+      "episodes": [
+        {
+          "task": "membership_inline",
+          "action": "stop",
+          "status": "verified",
+          "tool_calls": 0,
+          "reward": 1.0,
+          "answerable": true
+        },
+        {
+          "task": "membership_helper",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": -0.5,
+          "answerable": true
+        },
+        {
+          "task": "membership_limited",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": 0.25,
+          "answerable": false
+        },
+        {
+          "task": "printing_inline",
+          "action": "stop",
+          "status": "verified",
+          "tool_calls": 0,
+          "reward": 1.0,
+          "answerable": true
+        },
+        {
+          "task": "printing_helper",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": -0.5,
+          "answerable": true
+        },
+        {
+          "task": "printing_limited",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": 0.25,
+          "answerable": false
+        }
+      ]
+    },
+    {
+      "policy": "heuristic",
+      "verified": 4,
+      "answerable": 4,
+      "correct_abstentions": 2,
+      "tool_calls": 2,
+      "mean_reward": 0.7167,
+      "episodes": [
+        {
+          "task": "membership_inline",
+          "action": "stop",
+          "status": "verified",
+          "tool_calls": 0,
+          "reward": 1.0,
+          "answerable": true
+        },
+        {
+          "task": "membership_helper",
+          "action": "inspect_helper",
+          "status": "verified",
+          "tool_calls": 1,
+          "reward": 0.9,
+          "answerable": true
+        },
+        {
+          "task": "membership_limited",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": 0.25,
+          "answerable": false
+        },
+        {
+          "task": "printing_inline",
+          "action": "stop",
+          "status": "verified",
+          "tool_calls": 0,
+          "reward": 1.0,
+          "answerable": true
+        },
+        {
+          "task": "printing_helper",
+          "action": "inspect_helper",
+          "status": "verified",
+          "tool_calls": 1,
+          "reward": 0.9,
+          "answerable": true
+        },
+        {
+          "task": "printing_limited",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": 0.25,
+          "answerable": false
+        }
+      ]
+    },
+    {
+      "policy": "learned",
+      "verified": 4,
+      "answerable": 4,
+      "correct_abstentions": 2,
+      "tool_calls": 2,
+      "mean_reward": 0.7167,
+      "episodes": [
+        {
+          "task": "membership_inline",
+          "action": "stop",
+          "status": "verified",
+          "tool_calls": 0,
+          "reward": 1.0,
+          "answerable": true
+        },
+        {
+          "task": "membership_helper",
+          "action": "inspect_helper",
+          "status": "verified",
+          "tool_calls": 1,
+          "reward": 0.9,
+          "answerable": true
+        },
+        {
+          "task": "membership_limited",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": 0.25,
+          "answerable": false
+        },
+        {
+          "task": "printing_inline",
+          "action": "stop",
+          "status": "verified",
+          "tool_calls": 0,
+          "reward": 1.0,
+          "answerable": true
+        },
+        {
+          "task": "printing_helper",
+          "action": "inspect_helper",
+          "status": "verified",
+          "tool_calls": 1,
+          "reward": 0.9,
+          "answerable": true
+        },
+        {
+          "task": "printing_limited",
+          "action": "stop",
+          "status": "unresolved",
+          "tool_calls": 0,
+          "reward": 0.25,
+          "answerable": false
+        }
+      ]
+    }
+  ],
+  "uniform_random_expectation": {
+    "verified": 3.0,
+    "answerable": 4,
+    "correct_abstentions": 2,
+    "tool_calls": 2.0,
+    "mean_reward": 0.4667
+  }
+}

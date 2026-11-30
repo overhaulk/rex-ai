@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "fixture": "shipping",
+  "artifact_format": "PE",
+  "artifact_sha256": "55e7dda8d39ba81f83703660235c92c3b104059a8abbdf8c100da00da90c6810",
+  "provider": "Ghidra",
+  "provider_version": "12.2",
+  "model": "rex-qwen25",
+  "status": "verified",
+  "issue": null,
+  "claim": {
+    "minimum_free_cents": 5000,
+    "fee_below_minimum_cents": 599,
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ]
+  },
+  "audit": [
+    {
+      "operation": "inspect_fee",
+      "decision": "allowed"
+    },
+    {
+      "operation": "inspect_threshold",
+      "decision": "allowed"
+    }
+  ],
+  "fixture_checks": [
+    {
+      "order_cents": 0,
+      "expected_fee_cents": 599,
+      "actual_fee_cents": 599,
+      "passed": true
+    },
+    {
+      "order_cents": 4999,
+      "expected_fee_cents": 599,
+      "actual_fee_cents": 599,
+      "passed": true
+    },
+    {
+      "order_cents": 5000,
+      "expected_fee_cents": 0,
+      "actual_fee_cents": 0,
+      "passed": true
+    },
+    {
+      "order_cents": 5001,
+      "expected_fee_cents": 0,
+      "actual_fee_cents": 0,
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "artifact_sha256": "55e7dda8d39ba81f83703660235c92c3b104059a8abbdf8c100da00da90c6810",
+      "provider": "Ghidra",
+      "provider_version": "12.2",
+      "operation": "inspect_fee",
+      "observation": {
+        "symbol": "shipping_fee_cents",
+        "address": "0040146a",
+        "decompiled_c": "/* shipping_fee_cents */\n\nundefined4 __cdecl shipping_fee_cents(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n\n  iVar1 = free_shipping_min_cents();\n  if (param_1 < iVar1) {\n    uVar2 = 599;\n  }\n  else {\n    uVar2 = 0;\n  }\n  return uVar2;\n}"
+      }
+    },
+    {
+      "evidence_id": "E2",
+      "artifact_sha256": "55e7dda8d39ba81f83703660235c92c3b104059a8abbdf8c100da00da90c6810",
+      "provider": "Ghidra",
+      "provider_version": "12.2",
+      "operation": "inspect_threshold",
+      "observation": {
+        "symbol": "free_shipping_min_cents",
+        "address": "00401460",
+        "decompiled_c": "/* free_shipping_min_cents */\n\nundefined4 __cdecl free_shipping_min_cents(void)\n\n{\n  return 5000;\n}"
+      }
+    },
+    {
+      "evidence_id": "M1",
+      "artifact_sha256": "55e7dda8d39ba81f83703660235c92c3b104059a8abbdf8c100da00da90c6810",
+      "provider": "Ghidra",
+      "provider_version": "12.2",
+      "observation": {
+        "architecture": "x86",
+        "bits": 32,
+        "image_base": 4194304
+      },
+      "operation": "inspect_pe_metadata"
+    },
+    {
+      "evidence_id": "M2",
+      "artifact_sha256": "55e7dda8d39ba81f83703660235c92c3b104059a8abbdf8c100da00da90c6810",
+      "provider": "LIEF",
+      "provider_version": "1.0.0-d05b3499b",
+      "observation": {
+        "architecture": "x86",
+        "bits": 32,
+        "image_base": 4194304
+      },
+      "operation": "inspect_pe_metadata"
+    }
+  ],
+  "metadata_verification": {
+    "status": "corroborated",
+    "checks": [
+      {
+        "field": "architecture",
+        "values": {
+          "M1": "x86",
+          "M2": "x86"
+        },
+        "matches": true
+      },
+      {
+        "field": "bits",
+        "values": {
+          "M1": 32,
+          "M2": 32
+        },
+        "matches": true
+      },
+      {
+        "field": "image_base",
+        "values": {
+          "M1": 4194304,
+          "M2": 4194304
+        },
+        "matches": true
+      }
+    ],
+    "errors": []
+  }
+}
