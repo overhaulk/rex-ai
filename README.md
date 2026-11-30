@@ -53,3 +53,7 @@ The CLI analyzes the bundled Windows fixture. The benchmark replays its own reco
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Third-party licenses](THIRD_PARTY_NOTICES.md) · [Changelog](CHANGELOG.md)
 
 The project credits [morluto/rea](https://github.com/morluto/rea) as an architectural reference.
+
+## Development and verification
+
+Codex assisted with implementation, tests and release documentation. The first public import contains the assembled project. For a review of process limits, follow the [Windows worker implementation](rex_ai/worker.py) from process creation through assignment and cleanup. The [test suite](tests/) and the [recorded demo](https://overhaulk.github.io/rex-ai/) provide separate ways to inspect the behavior.
