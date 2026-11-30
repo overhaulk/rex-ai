@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the recorded REX-AI investigation and its reproducible REX-Bench results.">
+  <title>REX-AI Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">REX<span>-AI</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#investigation">Investigation</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="https://github.com/overhaulk/rex-ai">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>Trace an AI finding<br>to its evidence.</h1>
+      <p>Explore a recorded Windows fixture investigation. Inspect the Ghidra observations, check the shipping rule, and compare the tool-selection policies on held-out tasks.</p>
+      <a class="primary" href="#investigation">Explore the evidence ↓</a>
+    </div>
+    <p id="load-message" role="status">Loading recorded results…</p>
+    <div id="results" hidden>
+      <section id="investigation" aria-labelledby="investigation-title">
+        <h2 id="investigation-title">Shipping fee investigation</h2>
+        <p id="finding" class="finding"></p>
+        <div class="cards">
+          <div class="card">
+            <h3>Measured behavior</h3>
+            <table><thead><tr><th scope="col">Order total</th><th scope="col">Expected</th><th scope="col">Measured</th></tr></thead><tbody id="fixture-checks"></tbody></table>
+          </div>
+          <div class="card evidence">
+            <h3>Ghidra observations</h3>
+            <div id="evidence-buttons" class="buttons" aria-label="Observations"></div>
+            <p id="symbol" class="symbol"></p>
+            <pre><code id="pseudocode"></code></pre>
+          </div>
+        </div>
+        <a class="text-link" href="evidence.json">Download the evidence ledger ↗</a>
+      </section>
+      <section id="benchmark" aria-labelledby="benchmark-title">
+        <h2 id="benchmark-title">REX-Bench</h2>
+        <p>Open a policy to see its six held-out tasks. All four families use variations of the same threshold rule.</p>
+        <div class="card">
+          <div class="table-scroll">
+            <table><thead><tr><th scope="col">Policy</th><th scope="col">Verified / answerable</th><th scope="col">Abstentions</th><th scope="col">Tool calls</th></tr></thead><tbody id="benchmark-summary"></tbody></table>
+          </div>
+          <label for="policy">Policy to inspect</label>
+          <select id="policy"></select>
+          <ul id="episodes" class="episodes"></ul>
+        </div>
+        <a class="text-link" href="benchmark.json">Download the benchmark results ↗</a>
+      </section>
+    </div>
+  </main>
+  <footer>Recorded demo. Live analysis and model inference run through the local Windows CLI.</footer>
+</body>
+</html>
