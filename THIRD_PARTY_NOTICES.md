@@ -15,5 +15,6 @@ The release archive contains source, tests, documentation, the benchmark snapsho
 | LM Studio | Optional local model server, installed separately. | LM Studio App Terms of Service. [App terms](https://lmstudio.ai/app-terms) |
 | Qwen2.5-1.5B-Instruct GGUF | Optional model used for the live demo. Model weights are downloaded separately. | Apache License 2.0. [Qwen model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) |
 | `actions/checkout@v4` and `actions/setup-python@v5` | GitHub Actions dependencies referenced by the CI workflow. | MIT. [Checkout license](https://github.com/actions/checkout/blob/v4/LICENSE) · [Setup Python license](https://github.com/actions/setup-python/blob/v5/LICENSE) |
+| `actions/configure-pages@v5`, `actions/upload-pages-artifact@v4`, and `actions/deploy-pages@v4` | GitHub Actions dependencies referenced by the demo deployment workflow. | MIT. [Configure Pages](https://github.com/actions/configure-pages/blob/v5/LICENSE) · [Upload Pages artifact](https://github.com/actions/upload-pages-artifact/blob/v4/LICENSE) · [Deploy Pages](https://github.com/actions/deploy-pages/blob/v4/LICENSE) |
 
 The project credits [morluto/rea](https://github.com/morluto/rea) as an architectural reference. This release is an independent implementation.

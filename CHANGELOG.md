@@ -8,3 +8,4 @@
 - Added Windows account roles, scoped model approvals, run retention, and Job Object limits for analysis workers.
 - Included the 12-task REX-Bench snapshot, baseline results, an optional learned tool-selection policy, and a recorded benchmark report.
 - Added a source release archive, reproducible PowerShell demos, deployment instructions, and a third-party license inventory.
+- Added a recorded browser demo for evidence and benchmark results, with a GitHub Pages deployment workflow and a Windows archive smoke check.
