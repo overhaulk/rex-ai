@@ -14,3 +14,18 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m unittest discover -s tests -v
+      - name: Build browser demo
+        run: python scripts/build_demo.py
+      - name: Build and verify source archive
+        run: |
+          python scripts/build_release.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/verify_release.py dist/rex-ai-0.1.0.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive dist/rex-ai-0.1.0.zip -DestinationPath release-smoke
+          Set-Location release-smoke/rex-ai-0.1.0
+          ./scripts/demo.ps1 -Mode Replay
+          $replay = Get-ChildItem -Directory -Path runs -Filter 'demo-bench-*' | Select-Object -First 1
+          if ((Get-FileHash examples/rex-bench/results.json).Hash -ne (Get-FileHash (Join-Path $replay.FullName 'results.json')).Hash) {
+              throw 'Packaged benchmark differs from recorded results.'
+          }

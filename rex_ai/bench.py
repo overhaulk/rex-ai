@@ -233,7 +233,7 @@ def evaluate(path: Path, seed: int, *, learned: bool) -> dict:
 
 
 def write_results(output: Path, results: dict) -> None:
-    (output / "results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+    (output / "results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8", newline="\n")
     lines = ["# REX-Bench tool-selection results", "", f"- Seed: {results['seed']}",
              f"- Training families: {', '.join(results['train_families'])}",
              f"- Held-out families: {', '.join(results['holdout_families'])}",

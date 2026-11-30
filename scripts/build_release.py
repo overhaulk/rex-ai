@@ -9,9 +9,10 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP_LEVEL = ("README.md", "LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "requirements.txt", ".gitignore")
-SOURCE_DIRS = ("rex_ai", "tests", "docs", "examples", "scripts", ".github/workflows")
-SOURCE_EXTENSIONS = {".py", ".md", ".java", ".c", ".json", ".ps1", ".yml"}
+TOP_LEVEL = ("README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "THIRD_PARTY_NOTICES.md",
+             "requirements.txt", ".gitignore")
+SOURCE_DIRS = ("rex_ai", "tests", "docs", "examples", "scripts", "demo", ".github/workflows")
+SOURCE_EXTENSIONS = {".py", ".md", ".java", ".c", ".json", ".ps1", ".yml", ".html", ".css", ".js"}
 
 
 def build(output: Path) -> Path:
@@ -27,7 +28,7 @@ def build(output: Path) -> Path:
     for path in sorted(files):
         if path.is_symlink() or path.resolve() != path or not path.is_relative_to(ROOT):
             raise ValueError(f"Release path must be a regular workspace file: {path}")
-        payload[path.relative_to(ROOT).as_posix()] = path.read_bytes()
+        payload[path.relative_to(ROOT).as_posix()] = path.read_text(encoding="utf-8").encode("utf-8")
     manifest = {"name": "REX-AI", "version": version,
                 "files": {path: sha256(contents).hexdigest() for path, contents in payload.items()}}
     payload["RELEASE_MANIFEST.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
